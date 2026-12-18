@@ -2,22 +2,34 @@
 
 An interactive Next.js + TypeScript web application for simulating **Dijkstra's Banker's Algorithm** for Operating System deadlock avoidance.
 
+![Banker's Algorithm Simulator UI](public/images/preview.jpg)
+
 ## Features
 
-- **Live Safety Check**: Automatically computes the `Need` matrix (`Max - Allocation`), total system resources, and determines whether the current state is **Safe** or **Unsafe**.
-- **Interactive Matrices**: Edit `Available`, `Allocation`, and `Max` values inline, add/remove processes (`P0`–`P9`) and resource types, or randomize states.
-- **Resource-Request ("What-If") Simulator**: Test dynamic resource requests against `Need`, `Available`, and provisional safety—and optionally commit granted requests to the live state.
-- **Step-by-Step Execution Trace**: Play, pause, step forward/backward, or click any step to inspect how the `Work` vector and `Finish` array evolve across rounds.
-- **Built-in Presets**: Includes the classic 5×3 Silberschatz safe state, an unsafe request trap, a deadlock-risk state, and a 4-resource tight-margin scenario.
+- **Preset Scenarios**: Switch between built-in scenarios including **Classic 5×3 Safe State** (Silberschatz), **Unsafe Request Trap**, **Unsafe / Deadlock Risk**, and **4-Resource Tight Margin** (`CPU`, `MEM`, `IO`, `NET`).
+- **System Safety Status**: Live **Safe / Unsafe** verdict showing how many processes can finish and the resulting **Safe Execution Sequence** (e.g., `P1 → P3 → P4 → P0 → P2`).
+- **Editable Resource Matrices**: Modify `Available`, `Allocation`, and `Max` values inline while `Need = Max − Allocation` and `Total` system resources update automatically. Add or remove processes (`P0`–`P9`) and resource types (`1`–`6`), or randomize states.
+- **Resource-Request ("What-If") Test**: Simulate dynamic resource requests against `Need`, `Available`, and provisional safety, with one-click application of granted requests to the live state.
+- **Step-by-Step Safety Trace**: Play, pause, step forward/backward, adjust playback speed (`0.5x`, `1x`, `2x`), or click any step to inspect how `Work` and `Finish[]` evolve across rounds.
 
-## Local Development
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router) & React 19
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v4
+- **Icons**: Lucide React
+- **Testing**: Vitest
+
+## Getting Started
 
 ```bash
 npm install
 npm run dev
 ```
 
-Run unit tests and production build:
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+### Run Tests & Production Build
 
 ```bash
 npm test
